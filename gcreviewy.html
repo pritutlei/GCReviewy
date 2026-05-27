@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GCReviewy – Gordon College</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --g:#1a6b3c;--g2:#22883f;--g3:#0f3d22;
+  --gold:#e8a020;--gold2:#f5c050;--red:#c53030;
+  --bg:#f0f4f0;--card:#fff;--border:#dde5d8;
+  --text:#1a2318;--muted:#607856;
+  --font:'DM Sans',sans-serif;--dis:'Syne',sans-serif;
+  --sw:240px;--rad:14px;--sh:0 4px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+input,select,button,textarea{font-family:var(--font)}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex}
+
+/* ══ AUTHLOGINSIGNUP ══ */
+#auth{background:linear-gradient(135deg,#0a2914,#1a6b3c 55%,#22883f);align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}
+#auth::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 85%,rgba(232,160,32,.08),transparent 50%),radial-gradient(ellipse at 85% 15%,rgba(34,136,63,.12),transparent 50%)}
+#auth::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.auth-box{background:#fff;border-radius:24px;width:440px;max-height:95vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,.35);position:relative;z-index:1;animation:slideUp .5s cubic-bezier(.16,1,.3,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.auth-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--g),var(--gold));border-radius:24px 24px 0 0}
+.ap{display:none;padding:34px 38px 30px}
+.ap.active{display:block}
+.auth-logo{text-align:center;margin-bottom:22px}
+.logo-pill{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--g3),var(--g));color:#fff;border-radius:14px;padding:12px 20px;margin-bottom:11px}
+.logo-pill svg{width:30px;height:30px}
+.auth-logo h1{font-family:var(--dis);font-size:23px;color:var(--g)}
+.auth-logo h1 span{color:var(--gold)}
+.auth-logo p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.atabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:20px}
+.atab{flex:1;padding:10px;background:none;border:none;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.atab.active{color:var(--g);border-bottom-color:var(--g)}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;color:var(--text);background:#f8fbf8;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus{border-color:var(--g);background:#fff}
+.fg .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.fg .err{font-size:11px;color:var(--red);margin-top:3px;display:none}
+.fg.has-err input,.fg.has-err select{border-color:var(--red)}
+.fg.has-err .err{display:block}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-p{width:100%;padding:12px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,107,60,.35)}
+.btn-p:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{width:100%;padding:12px;background:transparent;color:var(--g);border:2px solid var(--g);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;transition:background .15s}
+.btn-ghost:hover{background:#f0f9f3}
+.divider{text-align:center;color:var(--muted);font-size:12px;margin:10px 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--border)}
+.divider::before{left:0}.divider::after{right:0}
+.sbar{height:4px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden}
+.sfill{height:100%;border-radius:4px;transition:width .3s,background .3s;width:0}
+.pw-wrap{position:relative;display:flex;align-items:stretch}
+.pw-wrap input{flex:1;padding-right:46px !important}
+.pw-eye{position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;color:var(--muted);padding:0;transition:color .15s;flex-shrink:0;border-radius:0 10px 10px 0}
+.pw-eye:hover{color:var(--g)}
+.pw-eye svg{display:block;pointer-events:none}
+.gc-foot{position:relative;z-index:1;text-align:center;margin-top:14px;font-size:11px;color:rgba(255,255,255,.4)}
+.gc-foot span{color:var(--gold2);font-weight:600}
+
+/* ══ APP LAYOUT ══ */
+#app{flex-direction:row}
+.sidebar{width:var(--sw);background:linear-gradient(175deg,var(--g3),var(--g));display:flex;flex-direction:column;min-height:100vh;position:fixed;top:0;left:0;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+.sb-logo{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo h2{font-family:var(--dis);font-size:19px;color:#fff}
+.sb-logo h2 span{color:var(--gold)}
+.sb-logo p{font-size:10.5px;color:rgba(255,255,255,.35);margin-top:2px}
+.sb-user{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+.sb-ui p{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px}
+.sb-ui span{font-size:10.5px;color:rgba(255,255,255,.42)}
+.sb-nav{flex:1;padding:14px 10px}
+.nlbl{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin:10px 0 4px}
+.ni{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;cursor:pointer;color:rgba(255,255,255,.65);font-size:13.5px;font-weight:500;margin-bottom:2px;transition:background .15s,color .15s;user-select:none}
+.ni svg{width:17px;height:17px;flex-shrink:0}
+.ni:hover{background:rgba(255,255,255,.1);color:#fff}
+.ni.active{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
+.ni.active svg{color:var(--gold)}
+.sb-foot{padding:14px 10px;border-top:1px solid rgba(255,255,255,.1)}
+.btn-lo{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:rgba(255,255,255,.65);font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.btn-lo:hover{background:rgba(200,50,50,.25);color:#fff}
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:#fff;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.topbar-title{font-family:var(--dis);font-size:17px;color:var(--text)}
+.tr{display:flex;align-items:center;gap:12px}
+.pill{background:#e8f5ee;color:var(--g);font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;border:1px solid #c3e6cb}
+.content{padding:26px;flex:1}
+.tp{display:none;animation:fadeIn .3s ease}
+.tp.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ DASHBOARD ══ */
+.wb{background:linear-gradient(120deg,var(--g3) 0%,var(--g) 55%,#2aa857 100%);border-radius:20px;padding:28px 32px;color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
+.wb::after{content:'🎓';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:68px;opacity:.1}
+.wb h2{font-family:var(--dis);font-size:22px;margin-bottom:5px}
+.wb p{font-size:13.5px;opacity:.8}
+.wtag{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 13px;font-size:12px;font-weight:600;margin-top:10px}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.sc{background:#fff;border-radius:var(--rad);padding:18px 16px;border:1px solid var(--border);display:flex;align-items:center;gap:13px;box-shadow:var(--sh);transition:transform .2s}
+.sc:hover{transform:translateY(-3px)}
+.si{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sc h3{font-family:var(--dis);font-size:24px;color:var(--text)}
+.sc p{font-size:12px;color:var(--muted);font-weight:500;margin-top:3px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:var(--rad);border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh)}
+.ch{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ch h3{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.cb{padding:4px 18px 14px}
+.srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.srow-name{font-size:12.5px;font-weight:500;flex:1;line-height:1.35}
+.ai{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--border)}
+.ai:last-child{border-bottom:none}
+.aico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai p{font-size:12.5px;font-weight:500}
+.ai time{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.profile-card{background:linear-gradient(135deg,var(--g3),var(--g));border-radius:var(--rad);padding:22px;color:#fff;box-shadow:var(--sh);display:flex;align-items:center;gap:16px;margin-bottom:20px;position:relative;overflow:hidden}
+.pf-av{width:56px;height:56px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#f59e0b);display:flex;align-items:center;justify-content:center;font-family:var(--dis);font-size:22px;color:#fff;font-weight:700;border:3px solid rgba(255,255,255,.25)}
+.pf-info h3{font-family:var(--dis);font-size:16px;font-weight:700;margin-bottom:4px}
+.pf-info p{font-size:12px;opacity:.7;line-height:1.6}
+.pf-badges{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.pf-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+
+/* ══ FLASHCARDS ══ */
+.fc-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.fc-toolbar h2{font-family:var(--dis);font-size:16px;flex:1}
+.filter-pills{display:flex;gap:3px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:3px}
+.fpill{padding:6px 13px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);border:none;background:transparent;transition:all .15s}
+.fpill.active{background:var(--g);color:#fff}
+.btn-create{padding:9px 16px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;transition:transform .15s}
+.btn-create:hover{transform:translateY(-1px)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:15px}
+.fc-set{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--sh);position:relative;transition:transform .15s,box-shadow .15s}
+.fc-set:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.fc-set:hover .fc-acts{opacity:1}
+.fc-acts{position:absolute;top:13px;right:12px;display:flex;gap:5px;opacity:0;transition:opacity .15s}
+.fc-ab{font-size:11px;font-weight:600;padding:3px 9px;border:none;border-radius:6px;cursor:pointer}
+.fc-ab.edit{background:#e8f5ee;color:var(--g)}
+.fc-ab.del{background:#fee2e2;color:var(--red)}
+.fc-bar{height:6px}
+.fc-body{padding:15px 16px;cursor:pointer}
+.fc-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.fc-title{font-family:var(--dis);font-size:14px;color:var(--text);margin-bottom:6px}
+.fc-meta{font-size:11.5px;color:var(--muted)}
+.fc-foot{padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;cursor:pointer;border:none;transition:opacity .15s}
+.vbadge:hover{opacity:.8}
+.vbadge.priv{background:#fef3c7;color:#92400e}
+.vbadge.pub{background:#d1fae5;color:#065f46}
+.vbadge.shared{background:#dbeafe;color:#1e40af;cursor:default}
+.fc-owner{font-size:10.5px;color:var(--muted)}
+
+/* Modals */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;align-items:center;justify-content:center;padding:16px}
+.mo.show{display:flex;animation:fadeIn .25s ease}
+.mbox{background:#fff;border-radius:22px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,.3);animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+.mhead{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:1}
+.mhead h2{font-family:var(--dis);font-size:16px}
+.mcls{background:var(--bg);border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:15px;color:var(--muted)}
+.mcls:hover{background:var(--border)}
+.mbody{padding:18px 22px 22px}
+.cpair{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--border);margin-bottom:10px;position:relative}
+.cpair-n{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.cpair textarea{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;resize:none;height:52px;outline:none;font-family:var(--font)}
+.cpair textarea:focus{border-color:var(--g);background:#fff}
+.cpair-del{position:absolute;top:8px;right:8px;background:none;border:none;cursor:pointer;font-size:15px;color:var(--muted);padding:2px 5px}
+.btn-addpair{width:100%;padding:9px;border:2px dashed var(--border);border-radius:9px;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.btn-addpair:hover{border-color:var(--g);color:var(--g)}
+
+/* Study modal */
+.study-face{margin:16px 22px;height:190px;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:background .4s;box-shadow:0 12px 32px rgba(26,107,60,.3)}
+.study-face::after{content:'tap to flip';position:absolute;bottom:9px;right:13px;font-size:9.5px;color:rgba(255,255,255,.38);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.study-face.flipped{background:linear-gradient(135deg,#1d4ed8,#2563eb)}
+.study-inner{text-align:center;padding:18px;color:#fff}
+.study-side{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;opacity:.5;margin-bottom:8px;font-weight:700}
+.study-txt{font-family:var(--dis);font-size:18px;font-weight:700;line-height:1.3}
+.study-nav{display:flex;justify-content:center;gap:8px;padding:0 22px 20px;flex-wrap:wrap}
+.sbtn{padding:9px 15px;border-radius:9px;border:1.5px solid var(--border);background:#fff;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.sbtn:hover{border-color:var(--g)}
+.sbtn.cor{border-color:#22c55e;color:#16a34a}.sbtn.cor:hover{background:#f0fdf4}
+.sbtn.wrg{border-color:var(--red);color:var(--red)}.sbtn.wrg:hover{background:#fef2f2}
+
+/* ══ FILE MANAGER ══ */
+.fm-wrap{display:grid;grid-template-columns:205px 1fr;gap:16px}
+.fm-tree{background:#fff;border-radius:var(--rad);border:1px solid var(--border);padding:13px;box-shadow:var(--sh)}
+.fm-tree h3{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding:0 4px}
+.fm-ti{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:12.5px;color:var(--text);transition:background .15s,border-color .15s,transform .1s;margin-bottom:3px;line-height:1.3;border:1.5px solid transparent;user-select:none}
+.fm-ti:hover{background:#f0f9f3;border-color:#c3e6cb;transform:translateX(2px)}
+.fm-ti.active{background:#e8f5ee;color:var(--g);font-weight:700;border-color:#a8d5b5}
+.fm-ti-ico{font-size:15px;flex-shrink:0;line-height:1}
+.fm-ti-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fm-item{border:1px solid var(--border);border-radius:10px;padding:13px 10px;text-align:center;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.fm-main{background:#fff;border-radius:var(--rad);border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh)}
+.fm-bar{padding:12px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fm-bar .bc{font-size:12px;color:var(--muted);flex:1;min-width:0}
+.fm-bar .bc b{color:var(--g)}
+.bsm{padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.bsm.green{background:var(--g);color:#fff}
+.bsm.green:hover{background:var(--g2)}
+.bsm.out{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.bsm.out:hover{background:var(--border)}
+.fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;padding:15px}
+.fm-item{border:1px solid var(--border);border-radius:10px;padding:13px 10px;text-align:center;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+.fm-item:hover{border-color:var(--g);box-shadow:0 4px 14px rgba(26,107,60,.12);transform:translateY(-2px)}
+.fm-item:hover .fm-ia{opacity:1}
+.fm-ia{position:absolute;top:4px;right:4px;display:flex;gap:3px;opacity:0;transition:opacity .15s}
+.fm-iab{font-size:10px;font-weight:700;padding:2px 6px;border:none;border-radius:5px;cursor:pointer;text-decoration:none;display:inline-block}
+.fm-iab.open{background:#e8f5ee;color:var(--g)}
+.fm-iab.tog{background:#fef3c7;color:#92400e}
+.fm-iab.del{background:#fee2e2;color:var(--red)}
+.fm-ico{font-size:30px;margin-bottom:6px}
+.fm-name{font-size:11px;font-weight:500;word-break:break-word;line-height:1.3;color:var(--text)}
+.fm-size{font-size:10px;color:var(--muted);margin-top:2px}
+.fm-vb{font-size:9px;font-weight:700;padding:1px 7px;border-radius:10px;margin-top:4px;display:inline-block}
+.fm-vb.pub{background:#d1fae5;color:#065f46}
+.fm-vb.priv{background:#fef3c7;color:#92400e}
+.upzone{border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;cursor:pointer;margin:15px;transition:border-color .2s,background .2s}
+.upzone:hover,.upzone.drag{border-color:var(--g);background:#f0f9f3}
+.upzone p{font-size:13px;color:var(--muted);margin-top:7px}
+.upzone small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+
+/* ══ POMODORO ══ */
+.pom-wrap{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.pom-card{background:linear-gradient(160deg,var(--g3),var(--g));border-radius:22px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;color:#fff;box-shadow:0 16px 48px rgba(15,61,34,.4)}
+.pom-modes{display:flex;gap:5px;background:rgba(255,255,255,.1);padding:4px;border-radius:12px;margin-bottom:28px}
+.pom-mode{padding:7px 14px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);border:none;background:transparent;transition:all .2s;font-family:var(--font)}
+.pom-mode.active{background:#fff;color:var(--g)}	
+.pom-ring-wrap{position:relative;margin-bottom:24px}
+.pom-ring-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.pom-time{font-family:var(--dis);font-size:50px;font-weight:700;letter-spacing:-2px;line-height:1;color:#fff}
+.pom-mode-lbl{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px}
+
+.pom-controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin-bottom:22px;width:100%}
+.pom-controls button{margin:0 auto}
+
+.pom-btn{width:50px;height:50px;min-width:50px;min-height:50px;max-width:50px;max-height:50px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .15s;flex-shrink:0;padding:0}
+
+.pom-btn:hover{transform:scale(1.08)}
+
+.pom-btn.main{width:64px;height:64px;min-width:64px;min-height:64px;max-width:64px;max-height:64px;font-size:24px;background:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(232,160,32,.4);border-radius:50%}
+
+.pom-btn.sec{background:rgba(255,255,255,.15);color:#fff}
+
+.pom-dots{display:flex;gap:8px}
+.pom-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s}
+.pom-dot.done{background:var(--gold)}
+.pom-dot-lbl{color:rgba(255,255,255,.4);font-size:11.5px;margin-top:9px}
+.pom-right{display:flex;flex-direction:column;gap:16px}
+.pom-task-inp{display:flex;gap:8px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.pom-task-inp input{flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;font-family:var(--font)}
+.pom-task-inp input:focus{border-color:var(--g)}
+.pom-add-btn{padding:8px 13px;background:var(--g);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.task-row{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:500}
+.task-row:last-child{border-bottom:none}
+.task-row input[type=checkbox]{accent-color:var(--g);width:15px;height:15px;cursor:pointer;flex-shrink:0}
+.task-row.done span{text-decoration:line-through;color:var(--muted)}
+.task-del{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--muted);font-size:17px;opacity:0;transition:opacity .15s;padding:0 2px}
+.task-row:hover .task-del{opacity:1}
+.pom-prog-row{display:flex;justify-content:space-between;margin-bottom:5px}
+.pom-prog-row span{font-size:12px;color:var(--muted)}
+.pom-prog-row strong{font-size:12px;font-weight:700;color:var(--text)}
+.pom-bar{height:6px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:4px}
+.pom-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),var(--gold));transition:width .4s}
+
+/* LOADER & TOAST */
+.loader{display:none;position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.loader.show{display:flex}
+.spin{width:38px;height:38px;border:4px solid var(--border);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:18px;right:18px;background:#1e293b;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;z-index:999;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:7px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="spin"></div><p id="lmsg">Loading…</p></div>
+
+<!-- ══════════ AUTH SCREEN ══════════ -->
+<div id="auth" class="screen active">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-pill"><svg viewBox="0 0 48 48" fill="none"><path d="M12 36V20l12-8 12 8v16" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="26" width="12" height="10" rx="1.5" stroke="white" stroke-width="2.5"/></svg></div>
+      <h1>GC<span>Reviewy</span></h1><p>Gordon College Study Station</p>
+    </div>
+    <div class="atabs">
+      <button class="atab active" id="tab-li" onclick="showP('login')">Log In</button>
+      <button class="atab" id="tab-su" onclick="showP('signup')">Sign Up</button>
+    </div>
+    <!-- LOGIN -->
+    <div id="p-login" class="ap active">
+      <div class="fg" id="fg-lid"><label>Student ID Number</label><input type="text" id="l-id" maxlength="9" placeholder="9-digit student ID" oninput="onlyNum(this)"/><div class="hint">Example: 202412345</div><div class="err">Enter your 9-digit Student ID</div></div>
+      <div class="fg" id="fg-lpw">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="l-pw" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/>
+          <button type="button" class="pw-eye" onclick="togglePw('l-pw',this)" tabindex="-1" aria-label="Toggle password visibility" title="Show password">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="err">Password is required</div>
+      </div>
+      <button class="btn-p" id="btn-login" onclick="doLogin()">Log In</button>
+      <div class="divider">No account yet?</div>
+      <button class="btn-ghost" onclick="showP('signup')">Create an Account →</button>
+    </div>
+    <!-- SIGNUP -->
+    <div id="p-signup" class="ap">
+      <div class="r2">
+        <div class="fg" id="fg-sfn"><label>First Name</label><input type="text" id="s-fn" placeholder="Juan"/><div class="err">Required</div></div>
+        <div class="fg" id="fg-sln"><label>Last Name</label><input type="text" id="s-ln" placeholder="dela Cruz"/><div class="err">Required</div></div>
+      </div>
+      <div class="fg" id="fg-sid"><label>Student ID (9 digits)</label><input type="text" id="s-id" maxlength="9" placeholder="202412345" oninput="onlyNum(this)"/><div class="hint">Exactly 9 digits</div><div class="err">Must be exactly 9 digits</div></div>
+      <div class="r2">
+        <div class="fg" id="fg-sco"><label>Course</label><select id="s-co"><option value="">Select</option><option>BSCS</option><option>BSIT</option><option>BSEMC DAT</option><option>BSEMC GD</option></select><div class="err">Required</div></div>
+        <div class="fg" id="fg-sbl"><label>Block</label><select id="s-bl"><option value="">Select Block</option><option>Block A</option><option>Block B</option><option>Block C</option><option>Block D</option><option>Block E</option><option>Block F</option></select><div class="err">Required</div></div>
+      </div>
+      <div class="fg" id="fg-spw">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="s-pw" placeholder="Min. 6 characters" oninput="chkStr(this.value)"/>
+          <button type="button" class="pw-eye" onclick="togglePw('s-pw',this)" tabindex="-1" aria-label="Toggle password visibility" title="Show password">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="sbar"><div class="sfill" id="sfill"></div></div>
+        <div class="err">At least 6 characters</div>
+      </div>
+      <div class="fg" id="fg-spw2">
+        <label>Confirm Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="s-pw2" placeholder="Re-enter password"/>
+          <button type="button" class="pw-eye" onclick="togglePw('s-pw2',this)" tabindex="-1" aria-label="Toggle password visibility" title="Show password">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="err">Passwords do not match</div>
+      </div>
+      <button class="btn-p" id="btn-signup" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+  <p class="gc-foot">Gordon College &middot; <span>GCReviewy</span> &middot; Academic Tool</p>
+</div>
+
+<!-- ══════════ APP SCREEN ══════════ -->
+<div id="app" class="screen">
+  <nav class="sidebar">
+    <div class="sb-logo"><h2>GC<span>Reviewy</span></h2><p>Study Station</p></div>
+    <div class="sb-user"><div class="av" id="sb-av">?</div><div class="sb-ui"><p id="sb-name">—</p><span id="sb-info">—</span></div></div>
+    <div class="sb-nav">
+      <div class="nlbl">Menu</div>
+      <div class="ni active" onclick="swTab('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+      </div>
+      <div class="ni" onclick="swTab('flashcards',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="11" x2="12" y2="15"/><line x1="10" y1="13" x2="14" y2="13"/></svg>Flashcards
+      </div>
+      <div class="ni" onclick="swTab('pomodoro',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 15.5"/></svg>Pomodoro Timer
+      </div>
+      <div class="ni" onclick="swTab('files',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>File Manager
+      </div>
+    </div>
+    <div class="sb-foot"><button class="btn-lo" onclick="doLogout()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</button></div>
+  </nav>
+
+  <main class="main">
+    <header class="topbar">
+      <span class="topbar-title" id="tbt">Dashboard</span>
+      <div class="tr"><span class="pill" id="top-pill">—</span><div class="av" id="top-av" style="cursor:default;width:34px;height:34px;font-size:12px">?</div></div>
+    </header>
+    <div class="content">
+
+      <!-- ── DASHBOARD TAB ── -->
+      <div id="tab-dashboard" class="tp active">
+        <div class="wb"><div><h2 id="wb-greet">Good day! 👋</h2><p id="wb-sub">Let's make today productive.</p><span class="wtag" id="wb-date">📅 —</span></div></div>
+        <div class="profile-card">
+          <div class="pf-av" id="pf-av">?</div>
+          <div class="pf-info"><h3 id="pf-name">—</h3><p id="pf-details">—</p><div class="pf-badges" id="pf-badges"></div></div>
+        </div>
+        <div class="sr">
+          <div class="sc"><div class="si" style="background:#e8f5ee">👤</div><div><h3 id="st-id">—</h3><p>Student ID</p></div></div>
+          <div class="sc"><div class="si" style="background:#fef3c7">📚</div><div><h3 id="st-subj">12</h3><p>Subjects Enrolled</p></div></div>
+          <div class="sc"><div class="si" style="background:#ede9fe">🏫</div><div><h3 id="st-course">—</h3><p>Course</p></div></div>
+          <div class="sc"><div class="si" style="background:#dbeafe">🗓️</div><div><h3 id="st-year">—</h3><p>Block</p></div></div>
+        </div>
+        <div class="dg">
+          <div class="card"><div class="ch"><h3>📚 My Subjects</h3><span style="font-size:11px;color:var(--muted)" id="subj-tag">—</span></div><div class="cb" id="d-subj"></div></div>
+          <div class="card"><div class="ch"><h3>🕐 Recent Activity</h3></div><div class="cb" id="d-act"></div></div>
+        </div>
+      </div>
+
+      <!-- ── FLASHCARDS TAB ── -->
+      <div id="tab-flashcards" class="tp">
+        <div class="fc-toolbar">
+          <h2>🃏 Flashcard Sets</h2>
+          <div class="filter-pills">
+            <button class="fpill active" onclick="filterFC('all',this)">All</button>
+            <button class="fpill" onclick="filterFC('mine',this)">My Sets</button>
+            <button class="fpill" onclick="filterFC('shared',this)">Shared</button>
+          </div>
+          <button class="btn-create" onclick="openCreateFC()">+ Create Set</button>
+        </div>
+        <div class="fc-grid" id="fc-grid"><p style="color:var(--muted);font-size:13px;padding:20px">Loading flashcards…</p></div>
+      </div>
+
+      <!-- ── POMODORO TAB ── -->
+      <div id="tab-pomodoro" class="tp">
+        <div class="pom-wrap">
+
+          <!-- LEFT: Timer -->
+          <div class="pom-card">
+            <!-- Mode tabs -->
+            <div class="pom-modes">
+              <button class="pom-mode active" id="pm-focus" onclick="setMode('focus')">Focus</button>
+              <button class="pom-mode" id="pm-short" onclick="setMode('short')">Short Break</button>
+              <button class="pom-mode" id="pm-long"  onclick="setMode('long')">Long Break</button>
+            </div>
+
+            <!-- Ring timer -->
+            <div class="pom-ring-wrap">
+              <svg width="220" height="220" viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+                <circle id="pom-ring" cx="110" cy="110" r="96" fill="none"
+                  stroke="#e8a020" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="603.2" stroke-dashoffset="0"
+                  style="transition:stroke-dashoffset 1s linear;transform:rotate(-90deg);transform-origin:110px 110px"/>
+              </svg>
+              <div class="pom-ring-inner">
+                <div class="pom-time" id="pom-time">25:00</div>
+                <div class="pom-mode-lbl" id="pom-lbl">Focus Session</div>
+              </div>
+            </div>
+
+                 <!-- Controls: flex row with space-around so all 3 buttons are strictly evenly spaced -->
+            <div class="pom-controls">
+              <button class="pom-btn sec" onclick="pomReset()" title="Restart timer">↺</button>
+              <button class="pom-btn main" id="pom-play" onclick="pomToggle()">▶</button>
+              <button class="pom-btn sec" onclick="pomSkip()" title="Skip to next session">⏭</button>
+            </div>
+
+
+            <!-- Session dots -->
+            <div class="pom-dots">
+              <div class="pom-dot" id="pd0"></div>
+              <div class="pom-dot" id="pd1"></div>
+              <div class="pom-dot" id="pd2"></div>
+              <div class="pom-dot" id="pd3"></div>
+            </div>
+            <!-- dot label removed -->
+          </div>
+
+          <!-- RIGHT: Tasks + Stats -->
+          <div class="pom-right">
+
+            <!-- Task list -->
+            <div class="card">
+              <div class="ch"><h3>📝 Today's Tasks</h3></div>
+              <div class="pom-task-inp">
+                <input type="text" id="task-inp" placeholder="Add a study task…"
+                  onkeydown="if(event.key==='Enter')addTask()"/>
+                <button class="pom-add-btn" onclick="addTask()">+ Add</button>
+              </div>
+              <div id="task-list" style="max-height:220px;overflow-y:auto"></div>
+            </div>
+
+            <!-- Progress card -->
+            <div class="card" style="padding:18px 20px">
+              <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px">📊 Today's Progress</p>
+              <div class="pom-prog-row"><span>Sessions Completed</span><strong id="pr-ses">0 / 4</strong></div>
+              <div class="pom-bar"><div class="pom-fill" id="pf-ses" style="width:0%"></div></div>
+              <div class="pom-prog-row" style="margin-top:8px"><span>Tasks Done</span><strong id="pr-tasks">0 / 0</strong></div>
+              <div class="pom-bar"><div class="pom-fill" id="pf-tasks" style="width:0%"></div></div>
+              <div class="pom-prog-row" style="margin-top:8px"><span>Study Time Today</span><strong id="pr-time">0 min</strong></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FILE MANAGER TAB ── -->
+      <div id="tab-files" class="tp">
+        <div class="fm-wrap">
+
+          <!-- LEFT: Subject Folder Sidebar -->
+          <div class="fm-tree">
+            <h3>📚 Subjects</h3>
+            <div id="fm-tree"></div>
+          </div>
+
+          <!-- RIGHT: File Area -->
+          <div class="fm-main">
+
+            <!-- Top Bar: breadcrumb + visibility + upload -->
+            <div class="fm-bar">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:12px;color:var(--muted);font-weight:600">Current folder</div>
+                <div style="font-size:14px;font-weight:700;color:var(--g)" id="fm-subj-label">All Files</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <label style="font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap">Visibility:</label>
+                <select id="fm-vis-sel" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;outline:none;background:#f8fbf8">
+                  <option value="private">🔒 Private</option>
+                  <option value="public">🌐 Public</option>
+                </select>
+                <button class="bsm green" id="fm-upload-btn" onclick="triggerUpload()">⬆ Upload File</button>
+                <input type="file" id="fm-inp" style="display:none" multiple
+                  accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.txt,.png,.jpg,.jpeg,.gif"
+                  onchange="handleUpload(this)"/>
+              </div>
+            </div>
+
+            <!-- File Grid -->
+            <div id="fm-area">
+              <p style="padding:30px;color:var(--muted);text-align:center">
+                Select a subject folder on the left to view its files.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ══ CREATE / EDIT FLASHCARD SET MODAL ══ -->
+<div class="mo" id="mo-fc">
+  <div class="mbox">
+    <div class="mhead"><h2 id="mo-fc-h">Create Flashcard Set</h2><button class="mcls" onclick="closeModal('mo-fc')">✕</button></div>
+    <div class="mbody">
+      <div class="fg"><label>Set Title</label><input type="text" id="fc-title" placeholder="e.g. Sorting Algorithms"/></div>
+      <div class="fg"><label>Subject</label>
+        <select id="fc-subj">
+          <option value="">Select subject…</option>
+          <!-- Options populated dynamically by populateSubjectDropdowns() after login -->
+        </select>
+      </div>
+      <div class="fg"><label>Visibility</label>
+        <select id="fc-vis">
+          <option value="private">🔒 Private — only you can see this</option>
+          <option value="public">🌐 Public — visible to your Course &amp; Block</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Cards</label>
+        <div id="card-editor"></div>
+        <button class="btn-addpair" onclick="addCardPair()">+ Add Card</button>
+      </div>
+      <button class="btn-p" id="btn-save-fc" onclick="saveFC()">Save Flashcard Set</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDY MODAL ══ -->
+<div class="mo" id="mo-study">
+  <div class="mbox" style="max-width:540px">
+    <div class="mhead">
+      <div><h2 id="study-title">—</h2><p style="font-size:11.5px;color:var(--muted);margin-top:3px" id="study-prog">Card 1 of 1</p></div>
+      <button class="mcls" onclick="closeModal('mo-study')">✕</button>
+    </div>
+    <div class="study-face" id="study-face" onclick="flipCard()">
+      <div class="study-inner"><div class="study-side" id="study-side">QUESTION</div><div class="study-txt" id="study-txt">—</div></div>
+    </div>
+    <div class="study-nav">
+      <button class="sbtn" onclick="prevCard()">← Prev</button>
+      <button class="sbtn wrg" onclick="nextCard()">✗ Wrong</button>
+      <button class="sbtn cor" onclick="nextCard()">✓ Correct</button>
+      <button class="sbtn" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   SUBJECTS LIST
+══════════════════════════════════════════════ */
+// SUBJECTS is populated dynamically from the database after login.
+// It is specific to the logged-in student's course.
+let SUBJECTS = [];
+const SUBJ_COLOR = {};   // rebuilt each time SUBJECTS changes
+
+// Rebuild SUBJ_COLOR from the current SUBJECTS array
+function rebuildSubjColor() {
+  for (const k in SUBJ_COLOR) delete SUBJ_COLOR[k];
+  SUBJECTS.forEach(s => SUBJ_COLOR[s.name] = s.color);
+}
+
+const API = { auth:'auth.php', fc:'flashcards.php', files:'files.php', data:'data.php' };
+
+// ── FETCH SUBJECTS FROM DATABASE ─────────────────────────────
+// Calls data.php?action=get_subjects&course=BSCS
+// Populates the global SUBJECTS array then calls onReady()
+async function loadSubjects(course, onReady) {
+  try {
+    const res = await fetch(
+      `${API.data}?action=get_subjects&course=${encodeURIComponent(course)}`
+    );
+    const data = await res.json();
+    if (data.success && Array.isArray(data.subjects) && data.subjects.length > 0) {
+      SUBJECTS = data.subjects;  // [{name, color}, ...]
+    } else {
+      // Fallback: show a generic set so the UI never breaks
+      console.warn('No subjects found for course:', course, '— using fallback.');
+      SUBJECTS = [
+        {name:'Computer Programming 2 (LEC)', color:'#22c55e'},
+        {name:'Mathematics in the Modern World', color:'#eab308'},
+        {name:'Reading Visual Arts',              color:'#ec4899'},
+        {name:'Science, Technology, and Society', color:'#14b8a6'},
+        {name:'National Service Training Program 2', color:'#6366f1'},
+        {name:'PATHFIT 2: Exercise-Based Fitness Activities', color:'#ef4444'},
+      ];
+    }
+  } catch (e) {
+    console.error('loadSubjects failed:', e);
+    SUBJECTS = [];
+  }
+  rebuildSubjColor();
+  if (typeof onReady === 'function') onReady();
+}
+
+/* ══════════════════════════════════════════════
+   FETCH HELPER
+══════════════════════════════════════════════ */
+async function api(url, opts={}) {
+  try {
+    const res  = await fetch(url, {headers:{'Content-Type':'application/json'}, ...opts});
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Server error');
+    return data;
+  } catch(e) { toast('⚠️ '+e.message,'red'); throw e; }
+}
+const POST = (url,body) => api(url,{method:'POST',body:JSON.stringify(body)});
+
+/* ══════════════════════════════════════════════
+   SESSION
+══════════════════════════════════════════════ */
+let CU = null;
+const setSess = u => sessionStorage.setItem('gcr_u', JSON.stringify(u));
+const getSess = () => { try{return JSON.parse(sessionStorage.getItem('gcr_u'))}catch{return null} };
+const clrSess = () => sessionStorage.removeItem('gcr_u');
+
+/* ══════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════ */
+const onlyNum = el => el.value = el.value.replace(/\D/g,'');
+const setE    = (id,v) => { document.getElementById(id)?.classList.toggle('has-err',v); return v; };
+const showLdr = (m='Loading…') => { document.getElementById('loader').classList.add('show'); document.getElementById('lmsg').textContent=m; };
+const hideLdr = () => document.getElementById('loader').classList.remove('show');
+
+function toast(msg, type) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.background=type==='red'?'#9b2c2c':'#1e293b';
+  t.classList.add('show'); clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function showP(p){
+  document.querySelectorAll('.ap').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.atab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p-'+p).classList.add('active');
+  document.getElementById(p==='login'?'tab-li':'tab-su').classList.add('active');
+}
+function chkStr(pw){
+  const f=document.getElementById('sfill'); let s=0;
+  if(pw.length>=6)s++;if(pw.length>=10)s++;
+  if(/[A-Z]/.test(pw))s++;if(/\d/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
+  const cs=['#ef4444','#f97316','#eab308','#22c55e','#16a34a'];
+  const ws=['20%','40%','60%','80%','100%'];
+  f.style.width=pw?(ws[Math.min(s-1,4)]||'10%'):'0';
+  f.style.background=pw?(cs[Math.min(s-1,4)]||'#ef4444'):'transparent';
+}
+// ── PASSWORD VISIBILITY TOGGLE ──────────────────────────────────
+// CORRECT ICON LOGIC (per spec):
+//   Slashed eye = password is HIDDEN  (type="password")  ← default start
+//   Open eye    = password is VISIBLE (type="text")
+//
+// On click: if currently hidden → show it (open eye); if visible → hide it (slashed eye)
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp || !btn) return;
+
+  const isHidden = (inp.type === 'password');
+
+  if (isHidden) {
+    // Was hidden → make visible → show OPEN eye (no slash)
+    inp.type = 'text';
+    btn.title = 'Hide password';
+    btn.setAttribute('aria-label', 'Hide password');
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  } else {
+    // Was visible → make hidden → show SLASHED eye
+    inp.type = 'password';
+    btn.title = 'Show password';
+    btn.setAttribute('aria-label', 'Show password');
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  }
+
+  inp.focus(); // keep focus so user can keep typing
+}
+
+const openModal  = id => document.getElementById(id).classList.add('show');
+const closeModal = id => document.getElementById(id).classList.remove('show');
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)closeModal(this.id)}));
+
+/* ══════════════════════════════════════════════
+   AUTH — unchanged
+══════════════════════════════════════════════ */
+async function doSignup() {
+  const fn=document.getElementById('s-fn').value.trim(),ln=document.getElementById('s-ln').value.trim();
+  const id=document.getElementById('s-id').value.trim(),co=document.getElementById('s-co').value;
+  const bl=document.getElementById('s-bl').value;
+  const pw=document.getElementById('s-pw').value,pw2=document.getElementById('s-pw2').value;
+  let ok=true;
+  if(setE('fg-sfn',!fn))ok=false; if(setE('fg-sln',!ln))ok=false;
+  if(setE('fg-sid',id.length!==9))ok=false;
+  if(setE('fg-sco',!co))ok=false; if(setE('fg-sbl',!bl))ok=false;
+  if(setE('fg-spw',pw.length<6))ok=false; if(setE('fg-spw2',pw!==pw2))ok=false;
+  if(!ok){toast('⚠️ Please fix the errors above','red');return}
+  const btn=document.getElementById('btn-signup');btn.disabled=true;btn.textContent='Creating…';
+  try{
+    await POST(`${API.auth}?action=signup`,{id,firstName:fn,lastName:ln,course:co,block:bl,password:pw});
+    toast('✅ Account created! You can now log in.');showP('login');document.getElementById('l-id').value=id;
+  }finally{btn.disabled=false;btn.textContent='Create Account';}
+}
+async function doLogin() {
+  const id=document.getElementById('l-id').value.trim(),pw=document.getElementById('l-pw').value;
+  let ok=true;
+  if(setE('fg-lid',id.length!==9))ok=false; if(setE('fg-lpw',!pw))ok=false;
+  if(!ok){toast('⚠️ Please fill in all fields','red');return}
+  const btn=document.getElementById('btn-login');btn.disabled=true;btn.textContent='Logging in…';
+  try{
+    const res=await POST(`${API.auth}?action=login`,{id,password:pw});
+    setSess(res.user);loadApp(res.user);
+  }finally{btn.disabled=false;btn.textContent='Log In';}
+}
+function doLogout(){
+  clrSess();CU=null;
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('auth').classList.add('active');
+  document.getElementById('l-pw').value='';toast('👋 Logged out');
+}
+
+/* ══════════════════════════════════════════════
+   LOAD APP — fill dashboard with user data
+══════════════════════════════════════════════ */
+function loadApp(user) {
+  CU = user;
+
+  // Show the app shell immediately (so user sees something right away)
+  document.getElementById('auth').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+
+  // Fill in all static profile/UI fields that don't need subjects
+  const ini  = (user.first_name[0] + (user.last_name[0] || '')).toUpperCase();
+  const full = user.first_name + ' ' + user.last_name;
+  ['sb-av','top-av'].forEach(id => document.getElementById(id).textContent = ini);
+  document.getElementById('sb-name').textContent    = full;
+  document.getElementById('sb-info').textContent    = user.course + ' · ' + user.block;
+  document.getElementById('top-pill').textContent   = user.course + ' · ' + user.block;
+  document.getElementById('pf-av').textContent      = ini;
+  document.getElementById('pf-name').textContent    = full;
+  document.getElementById('pf-details').textContent = user.id + ' · ' + user.course + ' · ' + user.block;
+  document.getElementById('pf-badges').innerHTML    =
+    `<span class="pf-badge">${user.course}</span><span class="pf-badge">${user.block}</span>`;
+  document.getElementById('st-id').textContent      = user.id;
+  document.getElementById('st-course').textContent  = user.course;
+  document.getElementById('st-year').textContent    = user.block;
+  document.getElementById('subj-tag').textContent   = user.course + ' · ' + user.block;
+
+  const h   = new Date().getHours();
+  const gre = h < 12 ? 'Good morning 🌤️' : h < 17 ? 'Good afternoon ☀️' : 'Good evening 🌙';
+  document.getElementById('wb-greet').textContent = gre + ', ' + user.first_name + '!';
+  document.getElementById('wb-date').textContent  =
+    '📅 ' + new Date().toLocaleDateString('en-PH', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  // ── Fetch this student's subjects from the database ──────────
+  // data.php?action=get_subjects&course=BSCS  →  [{name, color}]
+  // Everything that depends on SUBJECTS runs inside the callback.
+  loadSubjects(user.course, function() {
+    // Update subject count stat card
+    document.getElementById('st-subj').textContent = SUBJECTS.length;
+
+    // Dashboard: subject list
+    document.getElementById('wb-sub').textContent =
+      'You have ' + SUBJECTS.length + ' subjects this semester. Keep it up!';
+    document.getElementById('d-subj').innerHTML = SUBJECTS.map(s =>
+      `<div class="srow"><div class="sdot" style="background:${s.color}"></div>
+       <span class="srow-name">${s.name}</span></div>`
+    ).join('');
+
+    // Dashboard: recent activity
+    const now = new Date().toLocaleTimeString('en-PH', {hour:'2-digit', minute:'2-digit'});
+    document.getElementById('d-act').innerHTML =
+      `<div class="ai"><div class="aico" style="background:#e8f5ee">🔑</div>
+         <div><p>Logged in to GCReviewy</p><time>${now}</time></div></div>
+       <div class="ai"><div class="aico" style="background:#fef3c7">📋</div>
+         <div><p>Dashboard loaded — ${SUBJECTS.length} subjects for ${user.course}</p><time>${now}</time></div></div>`;
+
+    // Populate every subject dropdown in the app with the correct subjects
+    populateSubjectDropdowns();
+
+    // Build the file manager subject sidebar
+    buildFMTree();
+
+    // Go to dashboard tab
+    swTab('dashboard', document.querySelector('.ni'));
+  });
+}
+
+// ── POPULATE ALL SUBJECT DROPDOWNS ──────────────────────────────
+// Fills every <select> that lists subjects with the current SUBJECTS array.
+// Called once after subjects are loaded, and also when the flashcard
+// modal is opened (openCreateFC / openEditFC) to stay in sync.
+function populateSubjectDropdowns() {
+  const options = '<option value="">Select subject…</option>' +
+    SUBJECTS.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+  // Flashcard create/edit modal
+  const fcSubj = document.getElementById('fc-subj');
+  if (fcSubj) fcSubj.innerHTML = options;
+}
+
+/* ══════════════════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════════════════ */
+const TAB_TITLES={dashboard:'Dashboard',flashcards:'Flashcards',pomodoro:'Pomodoro Timer',files:'File Manager'};
+async function swTab(name,el) {
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  document.getElementById('tbt').textContent=TAB_TITLES[name]||name;
+  if(name==='flashcards') await loadFC();
+  if(name==='files')      await loadFiles();
+  if(name==='pomodoro')   initPomodoro();
+}
+
+/* ══════════════════════════════════════════════
+   ░░░ FLASHCARDS ░░░
+══════════════════════════════════════════════ */
+let allSets=[], fcFilter='all', newCards=[], editingSetId=null;
+let studySet=null, studyIdx=0, studyFlipped=false;
+
+// Load sets from database
+async function loadFC() {
+  document.getElementById('fc-grid').innerHTML='<p style="color:var(--muted);font-size:13px;padding:20px">Loading…</p>';
+  try {
+    const res = await api(`${API.fc}?action=get_sets&owner_id=${CU.id}`);
+    allSets = res.sets || [];
+    renderFC();
+  } catch(e) {
+    document.getElementById('fc-grid').innerHTML='<p style="color:var(--red);font-size:13px;padding:20px">Could not load flashcards. Is XAMPP running?</p>';
+  }
+}
+
+// Render grid based on current filter
+function renderFC() {
+  let sets = [...allSets];
+  if(fcFilter==='mine')   sets=sets.filter(s=>s.owner_id===CU.id);
+  if(fcFilter==='shared') sets=sets.filter(s=>s.visibility==='public'&&s.owner_id!==CU.id);
+
+  const grid=document.getElementById('fc-grid');
+  if(!sets.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)">
+      <div style="font-size:44px;margin-bottom:12px">🃏</div>
+      <p style="font-size:14px;font-weight:500">${fcFilter==='shared'?'No shared sets yet from classmates.':'No flashcard sets yet. Create your first one!'}</p>
+    </div>`; return;
+  }
+
+  grid.innerHTML=sets.map(s=>{
+    const color = SUBJ_COLOR[s.subject] || '#6366f1';
+    const isMe  = s.owner_id === CU.id;
+    const idx   = allSets.findIndex(x=>x.id===s.id);
+    const cnt   = s.card_count || s.cards?.length || 0;
+    return `
+    <div class="fc-set">
+      ${isMe?`<div class="fc-acts">
+        <button class="fc-ab edit" onclick="event.stopPropagation();openEditFC(${idx})">Edit</button>
+        <button class="fc-ab del"  onclick="event.stopPropagation();deleteFC(${s.id})">Delete</button>
+      </div>`:''}
+      <div class="fc-bar" style="background:linear-gradient(90deg,${color},${color}88)"></div>
+      <div class="fc-body" onclick="openStudy(${idx})">
+        <div class="fc-sub">${s.subject||'No subject'}</div>
+        <div class="fc-title">${s.title}</div>
+        <div class="fc-meta">${cnt} card${cnt!==1?'s':''} · ${isMe?'Created by you':'By '+s.first_name+' '+s.last_name}</div>
+      </div>
+      <div class="fc-foot">
+        ${isMe
+          ? `<button class="vbadge ${s.visibility==='public'?'pub':'priv'}"
+               onclick="toggleFCVis(${s.id},${idx})"
+               title="Click to toggle visibility">
+               ${s.visibility==='public'?'🌐 Public (Block)':'🔒 Private'}
+             </button>`
+          : `<span class="vbadge shared">🌐 Shared with you</span>`
+        }
+        <span class="fc-owner">${isMe?'You':s.first_name+' '+s.last_name}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterFC(f,el){
+  document.querySelectorAll('.fpill').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active'); fcFilter=f; renderFC();
+}
+
+// Toggle private/public — the key sharing feature
+async function toggleFCVis(setId, idx) {
+  const s   = allSets[idx];
+  const vis = s.visibility==='public' ? 'private' : 'public';
+  try {
+    await POST(`${API.fc}?action=toggle_vis`,{set_id:setId,owner_id:CU.id,visibility:vis});
+    allSets[idx].visibility=vis; renderFC();
+    toast(vis==='public'
+      ? '🌐 Now public — classmates in your Course & Block can see it!'
+      : '🔒 Set to private — only you can see it now');
+  } catch(e){}
+}
+
+// Delete a set
+async function deleteFC(setId) {
+  if(!confirm('Delete this flashcard set? All cards inside will also be deleted.')) return;
+  try {
+    await POST(`${API.fc}?action=delete_set`,{set_id:setId,owner_id:CU.id});
+    toast('🗑️ Flashcard set deleted'); await loadFC();
+  } catch(e){}
+}
+
+// Open CREATE modal
+function openCreateFC() {
+  editingSetId=null; newCards=[{q:'',a:''},{q:'',a:''}];
+  document.getElementById('mo-fc-h').textContent='Create Flashcard Set';
+  document.getElementById('fc-title').value='';
+  document.getElementById('fc-vis').value='private';
+  document.getElementById('btn-save-fc').textContent='Save Flashcard Set';
+  populateSubjectDropdowns();          // always refresh with current course subjects
+  document.getElementById('fc-subj').value='';
+  renderCardEditor(); openModal('mo-fc');
+}
+
+// Open EDIT modal
+function openEditFC(idx) {
+  const s=allSets[idx]; editingSetId=s.id;
+  newCards=(s.cards||[]).map(c=>({q:c.question||'',a:c.answer||'',id:c.id}));
+  if(!newCards.length) newCards=[{q:'',a:''}];
+  document.getElementById('mo-fc-h').textContent='Edit Flashcard Set';
+  document.getElementById('fc-title').value=s.title;
+  document.getElementById('fc-subj').value=s.subject||'';
+  document.getElementById('fc-vis').value=s.visibility;
+  document.getElementById('btn-save-fc').textContent='Update Flashcard Set';
+  renderCardEditor(); openModal('mo-fc');
+}
+
+// Render the question/answer card editor
+function renderCardEditor() {
+  document.getElementById('card-editor').innerHTML=newCards.map((c,i)=>`
+    <div class="cpair">
+      <div class="cpair-n">Card ${i+1}</div>
+      <button class="cpair-del" onclick="rmCardPair(${i})" title="Remove card">×</button>
+      <textarea placeholder="Question…" oninput="newCards[${i}].q=this.value">${escHtml(c.q||'')}</textarea>
+      <textarea placeholder="Answer…"   oninput="newCards[${i}].a=this.value" style="margin-top:6px">${escHtml(c.a||'')}</textarea>
+    </div>`).join('');
+}
+const escHtml = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function addCardPair(){ newCards.push({q:'',a:''}); renderCardEditor(); }
+function rmCardPair(i){
+  if(newCards.length<=1){toast('⚠️ You need at least 1 card','red');return}
+  newCards.splice(i,1); renderCardEditor();
+}
+
+// Save (create or update)
+async function saveFC() {
+  const title   = document.getElementById('fc-title').value.trim();
+  const subject = document.getElementById('fc-subj').value;
+  const vis     = document.getElementById('fc-vis').value;
+  if(!title){ toast('⚠️ Please enter a title','red'); return; }
+  const cards = newCards.filter(c=>c.q.trim()||c.a.trim()).map(c=>({question:c.q,answer:c.a}));
+  if(!cards.length){ toast('⚠️ Please add at least one card','red'); return; }
+
+  const btn=document.getElementById('btn-save-fc'); btn.disabled=true; btn.textContent='Saving…';
+  try {
+    if(editingSetId) {
+      // UPDATE: update set info then replace all cards
+      await POST(`${API.fc}?action=update_set`,{set_id:editingSetId,owner_id:CU.id,title,subject,visibility:vis});
+      const existing = allSets.find(s=>s.id===editingSetId)?.cards||[];
+      for(const c of existing){
+        await POST(`${API.fc}?action=delete_card`,{card_id:c.id,owner_id:CU.id});
+      }
+      for(const c of cards){
+        await POST(`${API.fc}?action=add_card`,{set_id:editingSetId,owner_id:CU.id,question:c.question,answer:c.answer});
+      }
+      toast('✏️ Flashcard set updated!');
+    } else {
+      // CREATE
+      await POST(`${API.fc}?action=create_set`,{
+        owner_id:CU.id,
+        owner_name:CU.first_name+' '+CU.last_name,
+        title, subject, visibility:vis, cards
+      });
+      toast('🃏 Flashcard set created!');
+    }
+    closeModal('mo-fc'); await loadFC();
+  } finally {
+    btn.disabled=false;
+    btn.textContent=editingSetId?'Update Flashcard Set':'Save Flashcard Set';
+  }
+}
+
+// Study mode — flip cards
+function openStudy(idx) {
+  studySet=allSets[idx]; studyIdx=0; studyFlipped=false;
+  document.getElementById('study-title').textContent=studySet.title;
+  showStudyCard(); openModal('mo-study');
+}
+function showStudyCard(){
+  studyFlipped=false;
+  const c=studySet.cards[studyIdx];
+  document.getElementById('study-side').textContent='QUESTION';
+  document.getElementById('study-txt').textContent=c?.question||c?.q||'(empty)';
+  document.getElementById('study-face').classList.remove('flipped');
+  document.getElementById('study-prog').textContent='Card '+(studyIdx+1)+' of '+studySet.cards.length;
+}
+function flipCard(){
+  studyFlipped=!studyFlipped;
+  if(studyFlipped){
+    const c=studySet.cards[studyIdx];
+    document.getElementById('study-side').textContent='ANSWER';
+    document.getElementById('study-txt').textContent=c?.answer||c?.a||'(no answer)';
+    document.getElementById('study-face').classList.add('flipped');
+  }else showStudyCard();
+}
+function nextCard(){ studyIdx=(studyIdx+1)%studySet.cards.length; showStudyCard(); }
+function prevCard(){ studyIdx=(studyIdx-1+studySet.cards.length)%studySet.cards.length; showStudyCard(); }
+
+/* ══════════════════════════════════════════════
+   ░░░ FILE MANAGER ░░░
+══════════════════════════════════════════════ */
+let filesCache = [], activeSubj = 'all';
+
+/* ══════════════════════════════════════════════════════════════
+   FILE MANAGER — SUBJECT SIDEBAR
+   Builds clickable subject folders in the left panel.
+   Each folder, when clicked, calls setFMSubj() which:
+     1. Sets activeSubj to that subject name
+     2. Calls loadFiles() which passes subject to files.php
+     3. files.php queries MySQL WHERE subject = ? and returns matches
+     4. renderFMArea() displays those files in a grid
+══════════════════════════════════════════════════════════════ */
+function buildFMTree() {
+  const tree = document.getElementById('fm-tree');
+  if (!tree) return;
+
+  // Clear the tree
+  tree.innerHTML = '';
+
+  // ── "All Files" row ───────────────────────────────────────
+  const allRow = document.createElement('div');
+  allRow.className = 'fm-ti active';
+  allRow.title     = 'Show all files';
+  allRow.innerHTML = '<span class="fm-ti-ico">🗂️</span>' +
+                     '<span class="fm-ti-label" style="font-weight:700">All Files</span>';
+  allRow.addEventListener('click', function() { setFMSubj('all', this); });
+  tree.appendChild(allRow);
+
+  // ── One row per subject ───────────────────────────────────
+  // Using addEventListener so subject names with quotes/special chars
+  // never break HTML attribute parsing (that was the previous bug)
+  SUBJECTS.forEach(function(s) {
+    const display = s.name.length > 24 ? s.name.substring(0, 24) + '…' : s.name;
+
+    const row = document.createElement('div');
+    row.className   = 'fm-ti';
+    row.title       = s.name;   // full name in tooltip, no escaping issue
+    row.innerHTML   = '<span class="fm-ti-ico" style="color:' + s.color + '">📁</span>' +
+                      '<span class="fm-ti-label">' + display + '</span>';
+
+    // Closure captures s.name correctly — no HTML injection risk at all
+    row.addEventListener('click', function() { setFMSubj(s.name, this); });
+
+    tree.appendChild(row);
+  });
+}
+
+/* ── CLICK A SUBJECT FOLDER ──────────────────────────────────
+   Called by the addEventListener above.
+   Sets activeSubj, highlights the row, updates the label,
+   then calls loadFiles() which fetches from files.php.
+────────────────────────────────────────────────────────────── */
+function setFMSubj(subj, el) {
+  activeSubj = subj;
+
+  // Highlight clicked folder, remove from all others
+  document.querySelectorAll('#fm-tree .fm-ti').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  // Update the "Current folder" breadcrumb
+  const lbl = document.getElementById('fm-subj-label');
+  if (lbl) lbl.textContent = (subj === 'all') ? 'All Files' : subj;
+
+  // Fetch files from database for this subject
+  loadFiles();
+}
+
+/* ── LOAD FILES FROM DATABASE ────────────────────────────────
+   Calls files.php?action=get_files&owner_id=X&subject=Y
+   files.php runs: SELECT ... FROM files WHERE subject = Y AND (owner = me OR public classmate)
+   Returns JSON array of file objects.
+────────────────────────────────────────────────────────────── */
+async function loadFiles() {
+  const area = document.getElementById('fm-area');
+  area.innerHTML = '<p style="padding:30px;color:var(--muted);text-align:center">⏳ Loading files…</p>';
+
+  // Pass subject to backend. Empty string = no filter (all files).
+  const subjectParam = (activeSubj === 'all') ? '' : activeSubj;
+  const url = `${API.files}?action=get_files&owner_id=${encodeURIComponent(CU.id)}&subject=${encodeURIComponent(subjectParam)}`;
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Server error');
+    filesCache = data.files || [];
+    renderFMArea();
+  } catch (err) {
+    area.innerHTML = `<p style="padding:20px;color:var(--red);text-align:center">
+      ❌ Could not load files: ${err.message}<br>
+      <small>Make sure XAMPP is running and the database is set up.</small>
+    </p>`;
+  }
+}
+
+/* ── RENDER THE FILE GRID ────────────────────────────────────
+   Takes filesCache (array of file objects from DB) and draws
+   a card for each one showing: icon, name, size, uploader,
+   upload date, visibility badge, open/delete/toggle buttons.
+────────────────────────────────────────────────────────────── */
+function renderFMArea() {
+  const area = document.getElementById('fm-area');
+
+  // ── Empty state ────────────────────────────────────────────
+  if (!filesCache.length) {
+    if (activeSubj === 'all') {
+      area.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--muted)">
+        <div style="font-size:48px;margin-bottom:12px">📂</div>
+        <p style="font-size:14px;font-weight:600;margin-bottom:6px">No files yet</p>
+        <p style="font-size:12.5px">Click a subject folder on the left, then click ⬆ Upload File.</p>
+      </div>`;
+    } else {
+      area.innerHTML = `<div class="upzone" onclick="triggerUpload()"
+          ondragover="this.classList.add('drag');event.preventDefault()"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleDrop(event)">
+        <div style="font-size:44px;margin-bottom:10px">📤</div>
+        <p style="font-size:14px;font-weight:600">No files in "${activeSubj}" yet</p>
+        <p style="font-size:12.5px;margin-top:6px;color:var(--muted)">Click here or drag a file to upload it into this subject.</p>
+        <p style="font-size:11px;margin-top:8px;color:var(--muted)">PDF, Word, PowerPoint, Excel, images — max 20 MB</p>
+      </div>`;
+    }
+    return;
+  }
+
+  // ── File cards ─────────────────────────────────────────────
+  let cards = filesCache.map(f => {
+    const isMe   = f.owner_id === CU.id;
+    const date   = f.created_at ? f.created_at.substring(0, 10) : '';
+    const uploader = isMe ? 'You' : ((f.first_name || '') + ' ' + (f.last_name || '')).trim();
+
+    return `<div class="fm-item">
+      <div class="fm-ia">
+        <a class="fm-iab open" href="${f.upload_path}" target="_blank"
+           onclick="event.stopPropagation()" title="Open / Download">⬇ Open</a>
+        ${isMe ? `<button class="fm-iab tog"
+          onclick="event.stopPropagation();toggleFMVis(${f.id},'${f.visibility}')"
+          title="${f.visibility === 'public' ? 'Make Private' : 'Make Public'}">
+          ${f.visibility === 'public' ? '🔒' : '🌐'}
+        </button>` : ''}
+        ${isMe ? `<button class="fm-iab del"
+          onclick="event.stopPropagation();deleteFile(${f.id})" title="Delete">✕</button>` : ''}
+      </div>
+      <div class="fm-ico">${fileIcon(f.file_name)}</div>
+      <div class="fm-name" title="${f.file_name}">${f.file_name}</div>
+      <div class="fm-size">${f.file_size || ''}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4">
+        <div>📅 ${date}</div>
+        <div>👤 ${uploader}</div>
+        ${activeSubj === 'all' ? `<div style="color:var(--g);font-weight:600">📂 ${f.subject || 'General'}</div>` : ''}
+      </div>
+      <span class="fm-vb ${f.visibility === 'public' ? 'pub' : 'priv'}">
+        ${f.visibility === 'public' ? '🌐 Public' : '🔒 Private'}
+      </span>
+    </div>`;
+  }).join('');
+
+  // Add an "Upload here" tile at the end when inside a subject folder
+  if (activeSubj !== 'all') {
+    cards += `<div class="fm-item" style="border:2px dashed var(--border);cursor:pointer;opacity:0.65"
+        onclick="triggerUpload()"
+        ondragover="this.style.opacity='1';this.style.borderColor='var(--g)';event.preventDefault()"
+        ondragleave="this.style.opacity='0.65';this.style.borderColor='var(--border)'"
+        ondrop="this.style.opacity='0.65';handleDrop(event)">
+      <div class="fm-ico">➕</div>
+      <div class="fm-name" style="color:var(--muted)">Upload here</div>
+    </div>`;
+  }
+
+  area.innerHTML = `<div class="fm-grid">${cards}</div>`;
+}
+
+/* ── FILE TYPE ICON ──────────────────────────────────────────── */
+function fileIcon(name) {
+  if (!name) return '📄';
+  const ext = name.split('.').pop().toLowerCase();
+  const icons = {
+    pdf: '📄', docx: '📝', doc: '📝',
+    pptx: '📊', ppt: '📊',
+    xlsx: '📉', xls: '📉',
+    png: '🖼️', jpg: '🖼️', jpeg: '🖼️', gif: '🖼️',
+    txt: '📃'
+  };
+  return icons[ext] || '📄';
+}
+
+/* ── TRIGGER UPLOAD ──────────────────────────────────────────────
+   Blocks upload if user is on "All Files" — they must be
+   inside a specific subject folder so we know where to save it.
+────────────────────────────────────────────────────────────── */
+function triggerUpload() {
+  if (activeSubj === 'all') {
+    toast('📁 Please click a subject folder on the left first, then upload.', 'red');
+    return;
+  }
+  document.getElementById('fm-inp').click();
+}
+
+/* ── HANDLE FILE UPLOAD ──────────────────────────────────────────
+   Sends the file to files.php via FormData (multipart).
+   The subject sent is always activeSubj — the open folder.
+   files.php saves it with INSERT INTO files (subject=activeSubj).
+   After upload, the new file appears immediately in the grid.
+────────────────────────────────────────────────────────────── */
+async function handleUpload(inp) {
+  if (!inp.files || inp.files.length === 0) return;
+
+  if (activeSubj === 'all') {
+    toast('📁 Please click a subject folder first, then upload.', 'red');
+    return;
+  }
+
+  const vis  = document.getElementById('fm-vis-sel').value;
+  const subj = activeSubj; // The currently open folder — no ambiguity
+
+  showLdr('Uploading…');
+  let uploaded = 0;
+
+  for (const file of inp.files) {
+    const fd = new FormData();
+    fd.append('owner_id',   CU.id);
+    fd.append('owner_name', CU.first_name + ' ' + CU.last_name);
+    fd.append('subject',    subj);
+    fd.append('visibility', vis);
+    fd.append('file',       file);
+
+    try {
+      const res  = await fetch(`${API.files}?action=upload`, { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.success) {
+        // Prepend to cache so it shows at the top immediately
+        filesCache.unshift(data.file);
+        uploaded++;
+      } else {
+        toast('⚠️ ' + (data.error || 'Upload failed'), 'red');
+      }
+    } catch (e) {
+      toast('⚠️ Network error uploading: ' + file.name, 'red');
+    }
+  }
+
+  hideLdr();
+  inp.value = '';
+
+  if (uploaded > 0) {
+    toast(`✅ ${uploaded} file${uploaded > 1 ? 's' : ''} uploaded into "${subj}"`);
+  }
+
+  renderFMArea(); // Re-render with newly uploaded file(s) at the top
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  e.target.classList.remove('drag');
+  handleUpload({ files: e.dataTransfer.files });
+}
+
+
+
+// Toggle file visibility
+async function toggleFMVis(fileId, currentVis) {
+  const newVis = currentVis==='public' ? 'private' : 'public';
+  try {
+    await POST(`${API.files}?action=toggle_vis`,{file_id:fileId,owner_id:CU.id,visibility:newVis});
+    filesCache = filesCache.map(f=>f.id===fileId ? {...f,visibility:newVis} : f);
+    renderFMArea();
+    toast(newVis==='public'
+      ? '🌐 File is now public — classmates in your Block can see it!'
+      : '🔒 File is now private');
+  } catch(e){}
+}
+
+// Delete file
+async function deleteFile(fileId) {
+  if(!confirm('Delete this file permanently? This cannot be undone.')) return;
+  try {
+    await POST(`${API.files}?action=delete`,{file_id:fileId,owner_id:CU.id});
+    filesCache=filesCache.filter(f=>f.id!==fileId); renderFMArea();
+    toast('🗑️ File deleted');
+  } catch(e){}
+}
+
+/* ══════════════════════════════════════════════
+   ░░░ POMODORO TIMER ░░░
+══════════════════════════════════════════════ */
+const POM_MODES = {
+  focus: { label:'Focus Session',  secs: 25 * 60 },
+  short: { label:'Short Break',    secs:  5 * 60 },
+  long:  { label:'Long Break',     secs: 15 * 60 },
+};
+
+let pomMode      = 'focus';
+let pomTotal     = POM_MODES.focus.secs;
+let pomRemaining = POM_MODES.focus.secs;
+let pomRunning   = false;
+let pomInterval  = null;
+let pomSessions  = 0;   // sessions completed today
+let pomStudyMins = 0;   // total focus minutes today
+let tasksCache   = [];  // local task list
+let pomInited    = false;
+
+// Called the first time the Pomodoro tab is opened
+function initPomodoro() {
+  if (!pomInited) {
+    pomInited = true;
+    loadTasks();
+  }
+  updatePomRing();
+  updatePomProgress();
+}
+
+// ── MODE SWITCHING ────────────────────────────
+function setMode(m) {
+  pomMode      = m;
+  pomTotal     = POM_MODES[m].secs;
+  pomRemaining = POM_MODES[m].secs;
+  pomRunning   = false;
+  clearInterval(pomInterval);
+  document.getElementById('pom-play').textContent = '▶';
+  document.querySelectorAll('.pom-mode').forEach(b => b.classList.remove('active'));
+  document.getElementById('pm-' + m).classList.add('active');
+  document.getElementById('pom-lbl').textContent = POM_MODES[m].label;
+  updatePomRing();
+}
+
+// ── RING DISPLAY ──────────────────────────────
+function updatePomRing() {
+  const mm = String(Math.floor(pomRemaining / 60)).padStart(2, '0');
+  const ss = String(pomRemaining % 60).padStart(2, '0');
+  document.getElementById('pom-time').textContent = mm + ':' + ss;
+  const circ   = 2 * Math.PI * 96;                          // r=96
+  const offset = circ * (1 - pomRemaining / pomTotal);
+  document.getElementById('pom-ring').style.strokeDashoffset = offset;
+}
+
+// ── PLAY / PAUSE ──────────────────────────────
+function pomToggle() {
+  pomRunning = !pomRunning;
+  document.getElementById('pom-play').textContent = pomRunning ? '⏸' : '▶';
+  if (pomRunning) {
+    pomInterval = setInterval(async () => {
+      if (pomRemaining > 0) {
+        pomRemaining--;
+        updatePomRing();
+      } else {
+        // Session finished
+        clearInterval(pomInterval);
+        pomRunning = false;
+        document.getElementById('pom-play').textContent = '▶';
+
+        if (pomMode === 'focus') {
+          pomSessions++;
+          pomStudyMins += 25;
+          updateDots();
+          updatePomProgress();
+
+          // Log session to data.php if available
+          try {
+            await POST(`data.php?action=log_session`, {
+              owner_id: CU.id,
+              type: 'focus',
+              mins: 25
+            });
+          } catch(e) { /* data.php optional */ }
+
+          toast('🍅 Focus session done! Take a break!');
+          // Auto-switch to break
+          setMode(pomSessions % 4 === 0 ? 'long' : 'short');
+        } else {
+          toast('⏰ Break over! Back to focusing!');
+          setMode('focus');
+        }
+      }
+    }, 1000);
+  } else {
+    clearInterval(pomInterval);
+  }
+}
+
+// ── RESET ─────────────────────────────────────
+function pomReset() {
+  clearInterval(pomInterval);
+  pomRunning   = false;
+  pomRemaining = pomTotal;
+  document.getElementById('pom-play').textContent = '▶';
+  updatePomRing();
+}
+
+// ── SKIP ──────────────────────────────────────
+function pomSkip() {
+  clearInterval(pomInterval);
+  pomRunning   = false;
+  pomRemaining = 0;
+  document.getElementById('pom-play').textContent = '▶';
+  updatePomRing();
+  toast('⏭ Skipped to next session');
+}
+
+// ── SESSION DOTS ──────────────────────────────
+function updateDots() {
+  const sessInCycle = pomSessions % 4;
+  for (let i = 0; i < 4; i++) {
+    const done = i < sessInCycle || (pomSessions > 0 && sessInCycle === 0);
+    document.getElementById('pd' + i).classList.toggle('done', done);
+  }
+  const cur = (pomSessions % 4) || 4;
+  const lbl=document.getElementById('pom-ses-lbl'); if(lbl) lbl.textContent='Session '+cur+' of 4 · Long break after 4th';
+}
+
+// ── PROGRESS BARS ─────────────────────────────
+function updatePomProgress() {
+  const done  = tasksCache.filter(t => t.done).length;
+  const total = tasksCache.length;
+  const ses   = Math.min(pomSessions, 4);
+
+  document.getElementById('pr-ses').textContent    = ses + ' / 4';
+  document.getElementById('pf-ses').style.width    = (ses / 4 * 100) + '%';
+  document.getElementById('pr-tasks').textContent  = done + ' / ' + total;
+  document.getElementById('pf-tasks').style.width  = (total ? done / total * 100 : 0) + '%';
+  document.getElementById('pr-time').textContent   = pomStudyMins + ' min';
+}
+
+// ── TASKS ─────────────────────────────────────
+function loadTasks() {
+  // Tasks are stored in sessionStorage per user (no separate PHP needed)
+  const key = 'gcr_tasks_' + CU.id;
+  try { tasksCache = JSON.parse(sessionStorage.getItem(key)) || []; } catch { tasksCache = []; }
+  renderTasks();
+}
+
+function saveTasks() {
+  const key = 'gcr_tasks_' + CU.id;
+  sessionStorage.setItem(key, JSON.stringify(tasksCache));
+}
+
+function renderTasks() {
+  const el = document.getElementById('task-list');
+  if (!tasksCache.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:12.5px;padding:13px 14px;text-align:center">No tasks yet. Add one above! ✏️</p>';
+    updatePomProgress();
+    return;
+  }
+  el.innerHTML = tasksCache.map((t, i) => `
+    <div class="task-row ${t.done ? 'done' : ''}">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})"/>
+      <span>${escHtml(t.text)}</span>
+      <button class="task-del" onclick="delTask(${i})">×</button>
+    </div>`).join('');
+  updatePomProgress();
+}
+
+function addTask() {
+  const inp = document.getElementById('task-inp');
+  const val = inp.value.trim();
+  if (!val) return;
+  tasksCache.push({ text: val, done: false });
+  saveTasks(); inp.value = '';
+  renderTasks(); toast('✅ Task added!');
+}
+
+function toggleTask(i) {
+  tasksCache[i].done = !tasksCache[i].done;
+  saveTasks(); renderTasks();
+}
+
+function delTask(i) {
+  tasksCache.splice(i, 1);
+  saveTasks(); renderTasks();
+}
+
+/* ══════════════════════════════════════════════
+   BOOT — auto-login if session exists
+══════════════════════════════════════════════ */
+(function init(){ const s=getSess(); if(s) loadApp(s); })();
+</script>
+</body>
+</html>
